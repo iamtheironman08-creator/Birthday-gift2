@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#35132f">
+<title>A Little Birthday Surprise for Smruti 💗</title>
+<style>
+:root{--pink:#ff8fbd;--rose:#ff4f91;--cream:#fff3f8;--deep:#241126}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;font-family:Georgia,'Times New Roman',serif;color:var(--cream);background:radial-gradient(circle at 20% 10%,#74345e 0,transparent 35%),linear-gradient(145deg,#180d26,#481d43 55%,#752c57);overflow-x:hidden}
+#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:20}
+.topbar{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;justify-content:center;gap:8px;padding:15px 10px;background:linear-gradient(#1d1028cc,transparent)}
+.dot{width:8px;height:8px;border-radius:50%;background:#ffffff55;transition:.3s}
+.dot.active{width:25px;border-radius:20px;background:var(--pink);box-shadow:0 0 12px var(--pink)}
+.page{display:none;min-height:100svh;padding:85px 20px 45px;align-items:center;justify-content:center;text-align:center}
+.page.active{display:flex;animation:fade .65s ease both}
+.panel{width:min(100%,680px);padding:clamp(28px,6vw,54px) clamp(20px,5vw,48px);border:1px solid #ffffff35;border-radius:28px;background:#ffffff12;backdrop-filter:blur(13px);box-shadow:0 18px 70px #09051055}
+.kicker{font:600 11px/1.6 Arial,sans-serif;letter-spacing:4px;text-transform:uppercase;color:#ffd0e3}
+h1{font-size:clamp(2.5rem,9vw,5.1rem);line-height:1.05;margin:17px 0;color:#ffe0ec;text-shadow:0 0 24px #ff6ca8aa}
+h2{font-size:clamp(2rem,7vw,3.5rem);margin:12px 0 20px;color:#ffe0ec}
+.name{display:block;color:white;font-size:clamp(3.2rem,12vw,6.2rem);text-shadow:0 0 28px #ff70ae}
+p{font-size:clamp(1rem,3.5vw,1.15rem);line-height:1.85;color:#ffedf4;margin:18px auto;max-width:520px}
+.pink{color:#ffb4d1;font-style:italic}
+.cake{font-size:clamp(4rem,16vw,6.5rem);margin:20px 0;animation:bob 2s ease-in-out infinite}
+.gift{font-size:clamp(6rem,23vw,9rem);display:inline-block;cursor:pointer;filter:drop-shadow(0 12px 20px #ff65a877);animation:bob 1.8s ease-in-out infinite;transition:.25s}
+.gift:hover{transform:scale(1.08) rotate(-5deg)}
+@keyframes bob{50%{transform:translateY(-12px) rotate(2deg)}}
+@keyframes fade{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+.btnrow{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:28px}
+button{font:700 15px Arial,sans-serif;border:0;border-radius:999px;padding:15px 24px;cursor:pointer;color:#40152e;background:linear-gradient(135deg,#ffd3e5,#ff82b6);box-shadow:0 8px 25px #ff5c9c44;transition:transform .2s,box-shadow .2s}
+button:hover{transform:translateY(-3px);box-shadow:0 12px 30px #ff5c9c66}
+button.secondary{background:#ffffff17;color:#fff;border:1px solid #ffffff55;box-shadow:none}
+button:focus-visible{outline:3px solid white;outline-offset:4px}
+.small{font:12px/1.6 Arial,sans-serif;color:#ffd9e8aa;margin-top:22px}
+.hidden{display:none!important}
+.letter{margin:24px auto 0;padding:22px 20px;max-width:500px;border-radius:18px;background:#fff5f0;color:#68334d;box-shadow:0 10px 30px #0002;text-align:left;animation:fade .7s ease}
+.letter p{color:#68334d;font-size:1rem;line-height:1.8}
+.letter .sign{font-style:italic;text-align:right}
+.sparkle{position:fixed;bottom:-30px;z-index:1;pointer-events:none;animation:float 8s linear forwards;opacity:.8}
+@keyframes float{to{transform:translateY(-110svh) rotate(360deg);opacity:0}}
+footer{font:11px Arial,sans-serif;color:#ffd8e7a0;margin-top:28px}
+@media(max-width:420px){.page{padding:75px 13px 25px}.panel{border-radius:22px}.btnrow button{width:100%;max-width:280px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<canvas id="confetti" aria-hidden="true"></canvas>
+<div class="topbar" aria-label="Page progress">
+  <span class="dot active" id="dot1"></span><span class="dot" id="dot2"></span><span class="dot" id="dot3"></span>
+</div>
+
+<!-- PAGE 1 -->
+<section class="page active" id="page1">
+  <main class="panel">
+    <div class="kicker">A little celebration, made just for you</div>
+    <h1>Happy Birthday</h1>
+    <span class="name">Smruti 💗</span>
+    <div class="cake">🎂</div>
+    <p>Today deserves a little extra sparkle, a lot of happiness, and a surprise with your name on it.</p>
+    <p class="pink">I made something special for you…</p>
+    <div class="btnrow"><button onclick="goTo(2);burst()">Start the surprise ✨</button></div>
+    <div class="small">PAGE 1 OF 3 · THE BEGINNING</div>
+  </main>
+</section>
+
+<!-- PAGE 2 -->
+<section class="page" id="page2">
+  <main class="panel">
+    <div class="kicker">There's something waiting for you</div>
+    <h2>A little gift 🎁</h2>
+    <p>Before you open it, here's one question…</p>
+    <p class="pink">Will you accept this little birthday gift?</p>
+    <div class="gift" role="img" aria-label="A wrapped present">🎁</div>
+    <p class="small">Tap the button below to unwrap your surprise.</p>
+    <div class="btnrow">
+      <button onclick="acceptGift()">Yes, I'll accept! 💝</button>
+      <button class="secondary" onclick="goTo(1)">Go back</button>
+    </div>
+    <div class="small">PAGE 2 OF 3 · THE GIFT</div>
+  </main>
+</section>
+
+<!-- PAGE 3 -->
+<section class="page" id="page3">
+  <main class="panel">
+    <div class="kicker">A little birthday message, just for you</div>
+    <h2>Happy Birthday, Smruti! ❤️</h2>
+    <div class="cake">💐</div>
+    <div class="letter" id="letter">
+      <p>Happy Birthday, Smruti! ❤️🎂</p>
+      <p>I hope your day is filled with happiness, laughter and countless beautiful moments. May this new year of your life bring you lots of success, peace, and everything your heart wishes for. Keep smiling and keep shining, because you deserve all the beautiful things life has to offer. ✨</p>
+      <p><strong>And one little thing, Smruti… 🥹</strong></p>
+      <p>I hope you'll accept the little gift I sent you a few days ago. I picked it with a genuine smile, hoping it would bring one to your face too. That's all. 😊💗</p>
+      <p>Once again, wishing you the happiest birthday! Have a beautiful day! ❤️</p>
+    </div>
+    <div class="btnrow">
+      <button onclick="burst()">More confetti! 🎉</button>
+      <button class="secondary" onclick="goTo(1)">Replay surprise ↻</button>
+    </div>
+    <div class="small">PAGE 3 OF 3 · JUST FOR YOU</div>
+    <footer>Made with love and a little bit of code ❤️</footer>
+  </main>
+</section>
+
+<script>
+const pages=[...document.querySelectorAll(".page")];
+function goTo(n){
+  pages.forEach((p,i)=>p.classList.toggle("active",i===n-1));
+  document.querySelectorAll(".dot").forEach((d,i)=>d.classList.toggle("active",i===n-1));
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+const canvas=document.getElementById("confetti"),ctx=canvas.getContext("2d");
+let bits=[];
+function resize(){const dpr=Math.min(devicePixelRatio||1,2);canvas.width=innerWidth*dpr;canvas.height=innerHeight*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)}
+addEventListener("resize",resize);resize();
+function burst(x=innerWidth/2,y=innerHeight*.35,count=170){
+  const colors=["#ff70ad","#ffd166","#fff0f6","#b9a0ff","#8de5e0","#ff9d76"];
+  for(let i=0;i<count;i++){
+    const a=Math.random()*Math.PI*2,s=2+Math.random()*7;
+    bits.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-2,g:.09,size:3+Math.random()*6,rot:Math.random()*6,spin:(Math.random()-.5)*.2,color:colors[Math.floor(Math.random()*colors.length)],life:100+Math.random()*55});
+  }
+}
+function tick(){
+  ctx.clearRect(0,0,innerWidth,innerHeight);
+  bits=bits.filter(b=>b.life>0);
+  for(const b of bits){
+    b.x+=b.vx;b.y+=b.vy;b.vy+=b.g;b.vx*=.99;b.rot+=b.spin;b.life--;
+    ctx.save();ctx.translate(b.x,b.y);ctx.rotate(b.rot);ctx.fillStyle=b.color;ctx.fillRect(-b.size/2,-b.size/2,b.size,b.size*.65);ctx.restore();
+  }
+  requestAnimationFrame(tick);
+}
+tick();
+function acceptGift(){burst(innerWidth/2,innerHeight/2,300);setTimeout(()=>goTo(3),350);setTimeout(()=>burst(innerWidth*.25,innerHeight*.3,100),600);setTimeout(()=>burst(innerWidth*.75,innerHeight*.3,100),850)}
+function floatSparkle(){
+  const e=document.createElement("span");e.className="sparkle";e.textContent=["💗","✨","💕","🌸"][Math.floor(Math.random()*4)];
+  e.style.left=Math.random()*100+"vw";e.style.fontSize=(14+Math.random()*16)+"px";e.style.animationDuration=(6+Math.random()*5)+"s";
+  document.body.appendChild(e);setTimeout(()=>e.remove(),11000);
+}
+setInterval(floatSparkle,850);
+addEventListener("load",()=>setTimeout(()=>burst(innerWidth/2,100,130),450));
+</script>
+</body>
+</html>
